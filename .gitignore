@@ -1,0 +1,20 @@
+# OS / Python clutter
+.DS_Store
+__pycache__/
+*.pyc
+
+# Large inputs (re-downloadable; see README)
+Images_set/
+*.pth.tar
+
+# Regenerable feature caches
+*.npy
+
+# Generated outputs (re-run conductors to reproduce)
+results_*/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
