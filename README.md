@@ -39,6 +39,7 @@ Conductors (each has a `CONFIG` dict at the top and writes to its own `results_*
 | `conductor_size_matched.py` | `results_size_matched/` | Mapper stability on dev subsets the size of the test set (N = 126) |
 | `conductor_repeated_split.py` | `results_repeated_split/` | **main result**: 10 dev/test splits, automatic selection on dev, test |
 | `conductor_class_balanced.py` | `results_class_balanced/` | balanced accuracy, macro-F1, per-class recall vs majority baseline |
+| `conductor_fft_clustering.py` | `results_fft_clustering/` | K-means and Mapper on FFT radial profiles instead of MoCo (same splits, grid, rule) |
 
 ## Run instructions
 
@@ -53,6 +54,7 @@ python conductor_test_seeds.py       # 4. model-seed variability (test)
 python conductor_size_matched.py     # 5. needs outputs of 3 and 4
 python conductor_repeated_split.py   # 6. needs moco_features_{dev,test}_*.npy from 1-2
 python conductor_class_balanced.py   # 7. needs outputs of 6 (no re-fitting; seconds)
+python conductor_fft_clustering.py   # 8. needs outputs of 6 (reuses its splits; ~25 min)
 ```
 
 Steps 6 and 7 produce the results reported from Checkpoint 2 onward. Step 6 takes roughly 25 min (about 145 s
