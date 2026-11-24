@@ -52,7 +52,7 @@ def compute_mapper_topological_metrics(graph):
     num_edges = G.number_of_edges()
 
     if num_nodes == 0:
-        return {"b0": 0, "connectedness": 0.0, "singletons": 0, "edge_density": 0.0}
+        return {"b0": 0, "connectedness": 0.0, "singletons": 0, "edge_density": 0.0, "n_nodes": 0}
 
     b0 = nx.number_connected_components(G)
 
@@ -66,6 +66,7 @@ def compute_mapper_topological_metrics(graph):
         "connectedness": connectedness,
         "singletons": singletons,
         "edge_density": edge_density,
+        "n_nodes": num_nodes,
     }
 
 
@@ -395,7 +396,9 @@ def run_mapper_subsample_stability(*, feature_prefix, csv_path, name_col, split_
     if len(draws_df):
         print(f"subsamples      | stability (Jaccard): {summary['mean_stability']:.3f} +/- {summary['std_stability']:.3f}"
               f" | connectedness: {summary['mean_connectedness']:.3f} +/- {summary['std_connectedness']:.3f}")
-        plot_mapper_subsample_metrics(draws_df, style=plot_style, plot_path=plot_path, show_plot=show_plot, dpi=dpi)
+        if plot_path is not None:    # None = skip the per-combination figure (large grids)
+            plot_mapper_subsample_metrics(draws_df, style=plot_style, plot_path=plot_path, show_plot=show_plot,
+                                          dpi=dpi)
 
     return draws_df, summary
 

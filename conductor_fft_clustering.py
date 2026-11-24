@@ -101,7 +101,9 @@ def run_split(seed, cache, cfg, plot_kw):
         _, summary = run_mapper_subsample_stability(
             feature_prefix=dev_prefix, csv_path=master_csv, name_col=cols["name"], split_tag="dev",
             mapper_params={**cfg["mapper_fixed"], **grid}, random_state=seed, resample=cfg["mapper_dev_resample"],
-            plot_style=cfg["plot_style"], plot_path=seed_dir / "dev" / f"mapper_subsamples_{tag}.png", **plot_kw)
+            plot_style=cfg["plot_style"],
+            plot_path=seed_dir / "dev" / f"mapper_subsamples_{tag}.png" if cfg.get("dev_subsample_plots", True) else None,
+            **plot_kw)
         rows.append({**grid, **summary})
     grid_df = pd.DataFrame(rows)
     grid_df.to_csv(seed_dir / "dev" / "mapper_grid_search.csv", index=False)
