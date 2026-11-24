@@ -40,6 +40,7 @@ Conductors (each has a `CONFIG` dict at the top and writes to its own `results_*
 | `conductor_repeated_split.py` | `results_repeated_split/` | **main result**: 10 dev/test splits, automatic selection on dev, test |
 | `conductor_class_balanced.py` | `results_class_balanced/` | balanced accuracy, macro-F1, per-class recall vs majority baseline |
 | `conductor_fft_clustering.py` | `results_fft_clustering/` | K-means and Mapper on FFT radial profiles instead of MoCo (same splits, grid, rule) |
+| `conductor_fft_clustering_expanded.py` | `results_fft_clustering_expanded/` | **follow-up**: same as above with eps grid {0.4, 0.6, 0.8, 1.0} |
 
 ## Run instructions
 
@@ -55,6 +56,7 @@ python conductor_size_matched.py     # 5. needs outputs of 3 and 4
 python conductor_repeated_split.py   # 6. needs moco_features_{dev,test}_*.npy from 1-2
 python conductor_class_balanced.py   # 7. needs outputs of 6 (no re-fitting; seconds)
 python conductor_fft_clustering.py   # 8. needs outputs of 6 (reuses its splits; ~25 min)
+python conductor_fft_clustering_expanded.py   # 9. follow-up; needs outputs of 6 and 8 (~50 min)
 ```
 
 Steps 6 and 7 produce the results reported from Checkpoint 2 onward. Step 6 takes roughly 25 min (about 145 s
