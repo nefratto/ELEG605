@@ -41,6 +41,7 @@ Conductors (each has a `CONFIG` dict at the top and writes to its own `results_*
 | `conductor_class_balanced.py` | `results_class_balanced/` | balanced accuracy, macro-F1, per-class recall vs majority baseline |
 | `conductor_fft_clustering.py` | `results_fft_clustering/` | K-means and Mapper on FFT radial profiles instead of MoCo (same splits, grid, rule) |
 | `conductor_fft_clustering_expanded.py` | `results_fft_clustering_expanded/` | **follow-up**: same as above with eps grid {0.4, 0.6, 0.8, 1.0} |
+| `conductor_cnn_runtime.py` | `results_cnn_runtime/` | MoCo-v2 feature-extraction wall time on each split's dev and test set (GPU and CPU) |
 | `conductor_fft_clustering_fullgrid.py` | `results_fft_clustering_fullgrid/` | **follow-up**: full 4 x 4 x 4 Mapper grid (cubes x overlap x eps), dev landscape heatmaps |
 
 ## Run instructions
