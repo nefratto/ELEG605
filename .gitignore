@@ -18,3 +18,11 @@ results_*/
 *.log
 *.out
 *.synctex.gz
+
+# Class submissions, figures and generated visualizations (kept locally, not in the repo)
+checkpoint*/
+checkpoint*.tex
+checkpoint*.md
+final-presentation/
+*.png
+moco_resnet50_mapper.html
